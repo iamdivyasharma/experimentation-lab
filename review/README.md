@@ -23,5 +23,8 @@ Each case: the flawed claim, what is wrong, and the corrected statement. Numbers
 ## 07. Confidence intervals that ignore autocorrelation
 **Flawed:** an interval from plain OLS on daily data (SE 0.0065). **Problem:** consecutive days are correlated, so the data can hold less independent information than the row count suggests. **Correct:** Newey-West (HAC) SE 0.0134, wider, as expected, or aggregate to weeks.
 
+## 09. "Balanced" by the rule of thumb
+**Flawed:** "Largest standardised difference is 0.050, under 0.1, so the arms are balanced." **Problem:** the 0.1 rule ignores sample size. At this size chance alone gives about 0.002, so 0.050 is a real difference (z = 26). It mattered: variance reduction with a covariate built from these features moved the visit estimate from +1.10 to +0.68 pp, which a valid adjustment never does. **Correct:** test balance against chance as well as against a rule of thumb, find out when features were recorded, and report the range until that is settled.
+
 ## 08. Calling a model comparison an A/B test
 **Flawed:** "We A/B tested two models offline and B won." **Problem:** an offline comparison on the same historical data measures predictive accuracy, not the causal effect of deploying a model on users. **Correct:** call it a backtest or offline evaluation; an A/B test randomises users (or time slots) between variants in production and measures a business outcome.

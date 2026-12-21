@@ -79,6 +79,16 @@ def main() -> None:
               f"{d['se_hac']:.4f}" + (", wider, as expected" if d['se_hac'] > d['se_naive_ols'] else
               " (here no wider: the daily gap shows little autocorrelation, which is worth checking rather than assuming)")
               + ", or aggregate to weeks.", ""]
+    if ab and "balance" in ab and ab.get("cupac", {}).get("visit"):
+        b, cu = ab["balance"], ab["cupac"]["visit"]
+        raw, adj = cu["raw"]["diff"], cu["adjusted"]["diff"]
+        if b.get("statistically_imbalanced") and not b.get("practically_imbalanced"):
+            L += ["## 09. \"Balanced\" by the rule of thumb",
+                  f"**Flawed:** \"Largest standardised difference is {b['max_smd']:.3f}, under 0.1, so the arms are balanced.\" **Problem:** the 0.1 rule "
+                  f"ignores sample size. At this size chance alone gives about {b['chance_smd']:.3f}, so {b['max_smd']:.3f} is a real difference "
+                  f"(z = {b['max_z']:.0f}). It mattered: variance reduction with a covariate built from these features moved the visit estimate "
+                  f"from {raw * 100:+.2f} to {adj * 100:+.2f} pp, which a valid adjustment never does. **Correct:** test balance against chance "
+                  "as well as against a rule of thumb, find out when features were recorded, and report the range until that is settled.", ""]
     L += ["## 08. Calling a model comparison an A/B test",
           "**Flawed:** \"We A/B tested two models offline and B won.\" **Problem:** an offline comparison on the same historical data "
           "measures predictive accuracy, not the causal effect of deploying a model on users. **Correct:** call it a backtest or offline "
