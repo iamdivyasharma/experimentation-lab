@@ -1,0 +1,556 @@
+{
+  "policy_date": "2025-01-05",
+  "crz_zones": [
+    {
+      "zone": 249,
+      "borough": "Manhattan",
+      "zone_name": "West Village",
+      "trips": 534020,
+      "share_with_fee": 0.9850024343657541
+    },
+    {
+      "zone": 234,
+      "borough": "Manhattan",
+      "zone_name": "Union Sq",
+      "trips": 643654,
+      "share_with_fee": 0.9840364543683408
+    },
+    {
+      "zone": 211,
+      "borough": "Manhattan",
+      "zone_name": "SoHo",
+      "trips": 204242,
+      "share_with_fee": 0.9839014502404011
+    },
+    {
+      "zone": 114,
+      "borough": "Manhattan",
+      "zone_name": "Greenwich Village South",
+      "trips": 355849,
+      "share_with_fee": 0.9836812805431517
+    },
+    {
+      "zone": 113,
+      "borough": "Manhattan",
+      "zone_name": "Greenwich Village North",
+      "trips": 338927,
+      "share_with_fee": 0.9833238425973735
+    },
+    {
+      "zone": 79,
+      "borough": "Manhattan",
+      "zone_name": "East Village",
+      "trips": 598427,
+      "share_with_fee": 0.9830371958484494
+    },
+    {
+      "zone": 224,
+      "borough": "Manhattan",
+      "zone_name": "Stuy Town/Peter Cooper Village",
+      "trips": 49320,
+      "share_with_fee": 0.9825223033252231
+    },
+    {
+      "zone": 144,
+      "borough": "Manhattan",
+      "zone_name": "Little Italy/NoLiTa",
+      "trips": 264589,
+      "share_with_fee": 0.9816205511189051
+    },
+    {
+      "zone": 158,
+      "borough": "Manhattan",
+      "zone_name": "Meatpacking/West Village West",
+      "trips": 248395,
+      "share_with_fee": 0.9813522816481813
+    },
+    {
+      "zone": 107,
+      "borough": "Manhattan",
+      "zone_name": "Gramercy",
+      "trips": 455245,
+      "share_with_fee": 0.9805599182857582
+    },
+    {
+      "zone": 229,
+      "borough": "Manhattan",
+      "zone_name": "Sutton Place/Turtle Bay North",
+      "trips": 370347,
+      "share_with_fee": 0.9803886625246053
+    },
+    {
+      "zone": 148,
+      "borough": "Manhattan",
+      "zone_name": "Lower East Side",
+      "trips": 288133,
+      "share_with_fee": 0.9798322302547782
+    },
+    {
+      "zone": 68,
+      "borough": "Manhattan",
+      "zone_name": "East Chelsea",
+      "trips": 611323,
+      "share_with_fee": 0.9798208148556491
+    },
+    {
+      "zone": 90,
+      "borough": "Manhattan",
+      "zone_name": "Flatiron",
+      "trips": 366656,
+      "share_with_fee": 0.9797085006109268
+    },
+    {
+      "zone": 125,
+      "borough": "Manhattan",
+      "zone_name": "Hudson Sq",
+      "trips": 123821,
+      "share_with_fee": 0.9795511262225309
+    },
+    {
+      "zone": 162,
+      "borough": "Manhattan",
+      "zone_name": "Midtown East",
+      "trips": 737519,
+      "share_with_fee": 0.9793062958378022
+    },
+    {
+      "zone": 161,
+      "borough": "Manhattan",
+      "zone_name": "Midtown Center",
+      "trips": 1045082,
+      "share_with_fee": 0.9792121575149128
+    },
+    {
+      "zone": 164,
+      "borough": "Manhattan",
+      "zone_name": "Midtown South",
+      "trips": 507587,
+      "share_with_fee": 0.9791287010896654
+    },
+    {
+      "zone": 163,
+      "borough": "Manhattan",
+      "zone_name": "Midtown North",
+      "trips": 614760,
+      "share_with_fee": 0.9772138720801614
+    },
+    {
+      "zone": 170,
+      "borough": "Manhattan",
+      "zone_name": "Murray Hill",
+      "trips": 633890,
+      "share_with_fee": 0.9766678761299279
+    },
+    {
+      "zone": 87,
+      "borough": "Manhattan",
+      "zone_name": "Financial District North",
+      "trips": 155105,
+      "share_with_fee": 0.9764417652557945
+    },
+    {
+      "zone": 48,
+      "borough": "Manhattan",
+      "zone_name": "Clinton East",
+      "trips": 568870,
+      "share_with_fee": 0.9757062246207394
+    },
+    {
+      "zone": 233,
+      "borough": "Manhattan",
+      "zone_name": "UN/Turtle Bay South",
+      "trips": 256726,
+      "share_with_fee": 0.9756861400870968
+    },
+    {
+      "zone": 4,
+      "borough": "Manhattan",
+      "zone_name": "Alphabet City",
+      "trips": 71352,
+      "share_with_fee": 0.9742824307657809
+    },
+    {
+      "zone": 186,
+      "borough": "Manhattan",
+      "zone_name": "Penn Station/Madison Sq West",
+      "trips": 738653,
+      "share_with_fee": 0.9733880455369436
+    },
+    {
+      "zone": 231,
+      "borough": "Manhattan",
+      "zone_name": "TriBeCa/Civic Center",
+      "trips": 332149,
+      "share_with_fee": 0.9713652607715212
+    },
+    {
+      "zone": 246,
+      "borough": "Manhattan",
+      "zone_name": "West Chelsea/Hudson Yards",
+      "trips": 424991,
+      "share_with_fee": 0.9692675844900245
+    },
+    {
+      "zone": 230,
+      "borough": "Manhattan",
+      "zone_name": "Times Sq/Theatre District",
+      "trips": 763519,
+      "share_with_fee": 0.9692424157093668
+    },
+    {
+      "zone": 100,
+      "borough": "Manhattan",
+      "zone_name": "Garment District",
+      "trips": 331412,
+      "share_with_fee": 0.9677440768590153
+    },
+    {
+      "zone": 137,
+      "borough": "Manhattan",
+      "zone_name": "Kips Bay",
+      "trips": 256679,
+      "share_with_fee": 0.9657821637142111
+    },
+    {
+      "zone": 13,
+      "borough": "Manhattan",
+      "zone_name": "Battery Park City",
+      "trips": 148830,
+      "share_with_fee": 0.9650944030101458
+    },
+    {
+      "zone": 50,
+      "borough": "Manhattan",
+      "zone_name": "Clinton West",
+      "trips": 154677,
+      "share_with_fee": 0.964235148082779
+    },
+    {
+      "zone": 12,
+      "borough": "Manhattan",
+      "zone_name": "Battery Park",
+      "trips": 7973,
+      "share_with_fee": 0.9628747021196539
+    },
+    {
+      "zone": 209,
+      "borough": "Manhattan",
+      "zone_name": "Seaport",
+      "trips": 50749,
+      "share_with_fee": 0.9592898382234133
+    },
+    {
+      "zone": 45,
+      "borough": "Manhattan",
+      "zone_name": "Chinatown",
+      "trips": 48630,
+      "share_with_fee": 0.957104667900473
+    },
+    {
+      "zone": 261,
+      "borough": "Manhattan",
+      "zone_name": "World Trade Center",
+      "trips": 119292,
+      "share_with_fee": 0.9530815142675116
+    },
+    {
+      "zone": 88,
+      "borough": "Manhattan",
+      "zone_name": "Financial District South",
+      "trips": 77300,
+      "share_with_fee": 0.9486804657179819
+    },
+    {
+      "zone": 232,
+      "borough": "Manhattan",
+      "zone_name": "Two Bridges/Seward Park",
+      "trips": 57631,
+      "share_with_fee": 0.9484999392687963
+    },
+    {
+      "zone": 264,
+      "borough": "Unknown",
+      "zone_name": "N/A",
+      "trips": 43974,
+      "share_with_fee": 0.6067448947105107
+    },
+    {
+      "zone": 43,
+      "borough": "Manhattan",
+      "zone_name": "Central Park",
+      "trips": 312512,
+      "share_with_fee": 0.6003609461396683
+    },
+    {
+      "zone": 142,
+      "borough": "Manhattan",
+      "zone_name": "Lincoln Square East",
+      "trips": 689031,
+      "share_with_fee": 0.5945900837553028
+    },
+    {
+      "zone": 143,
+      "borough": "Manhattan",
+      "zone_name": "Lincoln Square West",
+      "trips": 265877,
+      "share_with_fee": 0.5289475960688589
+    },
+    {
+      "zone": 237,
+      "borough": "Manhattan",
+      "zone_name": "Upper East Side South",
+      "trips": 1050492,
+      "share_with_fee": 0.5260249483099347
+    },
+    {
+      "zone": 138,
+      "borough": "Queens",
+      "zone_name": "LaGuardia Airport",
+      "trips": 623634,
+      "share_with_fee": 0.5063386537616615
+    }
+  ],
+  "did": {
+    "did_log": -0.041798013994468176,
+    "effect_pct": -4.093652158924465,
+    "ci_low_pct": -6.573795996026011,
+    "ci_high_pct": -1.5476690477317812,
+    "p_value": 0.001766976153093943,
+    "se_hac": 0.013367504754996032,
+    "se_naive_ols": 0.00653948728201767,
+    "n_pre": 370,
+    "n_post": 360
+  },
+  "pre_trend": {
+    "slope_per_30d_pct": 0.5772079173426211,
+    "p_value": 0.01546725629769037
+  },
+  "placebo": [
+    {
+      "fake_date": "2024-04-01",
+      "effect_pct": 5.842901087156815,
+      "p_value": 0.00220664256332886
+    },
+    {
+      "fake_date": "2024-07-01",
+      "effect_pct": 6.19746799265477,
+      "p_value": 0.0006945777647116753
+    },
+    {
+      "fake_date": "2024-10-01",
+      "effect_pct": -2.2490510424671095,
+      "p_value": 0.19765964307437334
+    }
+  ],
+  "event_study": [
+    {
+      "month": "2024-01",
+      "gap_vs_pre_pct": -7.778842225021321
+    },
+    {
+      "month": "2024-02",
+      "gap_vs_pre_pct": -4.049418602991183
+    },
+    {
+      "month": "2024-03",
+      "gap_vs_pre_pct": -0.49529227652069796
+    },
+    {
+      "month": "2024-04",
+      "gap_vs_pre_pct": -4.760506604540815
+    },
+    {
+      "month": "2024-05",
+      "gap_vs_pre_pct": -3.9691271802407058
+    },
+    {
+      "month": "2024-06",
+      "gap_vs_pre_pct": 3.6946032775928783
+    },
+    {
+      "month": "2024-07",
+      "gap_vs_pre_pct": 11.716278320801777
+    },
+    {
+      "month": "2024-08",
+      "gap_vs_pre_pct": 10.770233681361962
+    },
+    {
+      "month": "2024-09",
+      "gap_vs_pre_pct": 1.7351089499628936
+    },
+    {
+      "month": "2024-10",
+      "gap_vs_pre_pct": -1.1118048320513885
+    },
+    {
+      "month": "2024-11",
+      "gap_vs_pre_pct": -3.8866282726445545
+    },
+    {
+      "month": "2024-12",
+      "gap_vs_pre_pct": -1.0173369768864071
+    },
+    {
+      "month": "2025-01",
+      "gap_vs_pre_pct": -5.836983769315907
+    },
+    {
+      "month": "2025-02",
+      "gap_vs_pre_pct": -5.348509326109719
+    },
+    {
+      "month": "2025-03",
+      "gap_vs_pre_pct": -1.255764233363299
+    },
+    {
+      "month": "2025-04",
+      "gap_vs_pre_pct": -4.592129089497399
+    },
+    {
+      "month": "2025-05",
+      "gap_vs_pre_pct": -6.155702798607066
+    },
+    {
+      "month": "2025-06",
+      "gap_vs_pre_pct": -2.0875918076918465
+    },
+    {
+      "month": "2025-07",
+      "gap_vs_pre_pct": 4.259597220816813
+    },
+    {
+      "month": "2025-08",
+      "gap_vs_pre_pct": 3.8483826376300323
+    },
+    {
+      "month": "2025-09",
+      "gap_vs_pre_pct": -2.6254259537224933
+    },
+    {
+      "month": "2025-10",
+      "gap_vs_pre_pct": -5.50422319112478
+    },
+    {
+      "month": "2025-11",
+      "gap_vs_pre_pct": -9.389337754843229
+    },
+    {
+      "month": "2025-12",
+      "gap_vs_pre_pct": -12.081160554950621
+    }
+  ],
+  "naive_before_after_90d_pct": 3.1407630565100098,
+  "crz_year_over_year_q1_pct": 15.258459783733347,
+  "seasonal_did": {
+    "effect_pct": -1.7712757289781944,
+    "ci_low_pct": -3.7134594045307057,
+    "ci_high_pct": 0.21008348872439964,
+    "p_value": 0.07942595125442586,
+    "placebo_year_pct": -2.4002796231822776,
+    "placebo_ci_low_pct": -3.718700427012267,
+    "placebo_ci_high_pct": -1.0638051222825462,
+    "placebo_p": 0.0004630198842356461,
+    "yoy_gap_change_pct": -4.12903978176743,
+    "n_post": 360,
+    "n_pre": 364
+  },
+  "monthly_yoy": [
+    {
+      "month": "2024-01",
+      "gap_change_vs_year_before_pct": -0.942500173359262
+    },
+    {
+      "month": "2024-02",
+      "gap_change_vs_year_before_pct": -1.6622261673664873
+    },
+    {
+      "month": "2024-03",
+      "gap_change_vs_year_before_pct": -0.9318810371112041
+    },
+    {
+      "month": "2024-04",
+      "gap_change_vs_year_before_pct": -5.44362221142638
+    },
+    {
+      "month": "2024-05",
+      "gap_change_vs_year_before_pct": -4.981206374126945
+    },
+    {
+      "month": "2024-06",
+      "gap_change_vs_year_before_pct": -0.7778701129237842
+    },
+    {
+      "month": "2024-07",
+      "gap_change_vs_year_before_pct": -3.4328741720784484
+    },
+    {
+      "month": "2024-08",
+      "gap_change_vs_year_before_pct": -2.5405741975732643
+    },
+    {
+      "month": "2024-09",
+      "gap_change_vs_year_before_pct": 1.7980622875373609
+    },
+    {
+      "month": "2024-10",
+      "gap_change_vs_year_before_pct": -4.124318960643281
+    },
+    {
+      "month": "2024-11",
+      "gap_change_vs_year_before_pct": -5.923725115879497
+    },
+    {
+      "month": "2024-12",
+      "gap_change_vs_year_before_pct": -0.37075663778317614
+    },
+    {
+      "month": "2025-01",
+      "gap_change_vs_year_before_pct": 2.1056539546419506
+    },
+    {
+      "month": "2025-02",
+      "gap_change_vs_year_before_pct": -1.353916468461347
+    },
+    {
+      "month": "2025-03",
+      "gap_change_vs_year_before_pct": -0.7642572640441658
+    },
+    {
+      "month": "2025-04",
+      "gap_change_vs_year_before_pct": 0.17679379534734085
+    },
+    {
+      "month": "2025-05",
+      "gap_change_vs_year_before_pct": -2.2769506869633083
+    },
+    {
+      "month": "2025-06",
+      "gap_change_vs_year_before_pct": -5.576177450436493
+    },
+    {
+      "month": "2025-07",
+      "gap_change_vs_year_before_pct": -6.674659424808715
+    },
+    {
+      "month": "2025-08",
+      "gap_change_vs_year_before_pct": -6.24883672597738
+    },
+    {
+      "month": "2025-09",
+      "gap_change_vs_year_before_pct": -4.286165266535513
+    },
+    {
+      "month": "2025-10",
+      "gap_change_vs_year_before_pct": -4.441802534279626
+    },
+    {
+      "month": "2025-11",
+      "gap_change_vs_year_before_pct": -5.725227804730704
+    },
+    {
+      "month": "2025-12",
+      "gap_change_vs_year_before_pct": -11.17753679296415
+    }
+  ]
+}
