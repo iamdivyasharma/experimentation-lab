@@ -9,7 +9,15 @@ Decision science on real public data: **A/B testing, uplift targeting, forecasti
 | [3. Policy effect](reports/causal.md) | Same trips; the Manhattan congestion charge started 5 Jan 2025 | What did the charge do to pickups inside the zone? | Difference-in-differences on the daily log gap, Newey-West errors, pre-trend test, placebo dates, event study |
 | [Review casebook](review/README.md) | Numbers from the three cases | What would a careless analysis have concluded? | Peeking, wrong SRM baseline, relative-lift spin, leaky forecast validation, no naive baseline, before/after attribution, autocorrelated errors, "A/B test" misuse |
 
-**Results:** _run me_ (see "Run it"; tables are written to `reports/` from the real data).
+## Results (real data, December 2026)
+
+**1. Incrementality test (13,979,592 users).** The 85/15 split matches the design (p = 0.999). Treatment raised visits by **+1.03 percentage points (+27%, 95% CI +26% to +28%)** and conversions by **+0.115 pp on a 0.194% base (+59%, CI +54% to +65%)**. Targeting the top 30% of users by predicted uplift captures **81% of the incremental visits** (Qini 0.305); the model ranks well at the top but is miscalibrated in the bottom decile. **Finding:** variance reduction (CUPAC) moved the visit estimate from +1.10 to +0.68 pp on a 2M-user sample, which a valid adjustment never does. The arms pass the usual "SMD < 0.1" balance rule, but at this size the largest difference (0.05) is about 25x what chance allows. Which estimate is right depends on when the features were recorded, so the report gives the range and the question to ask.
+
+**2. Demand forecast (Jan 2023 to Oct 2026, 1,400 days).** Gradient boosting on lagged demand: **MAPE 6.8%, 26% lower error than "same day last week"** (MASE 0.71); exponential smoothing 8.4%. It over-forecasts by about 3,500 trips/day (+3%), and its 80% intervals covered 75% of days, so it needs recalibration before use. A shuffled cross-validation would have reported MAE 6,106 instead of the honest 8,178: **25% too optimistic.**
+
+**3. Congestion charge (5 Jan 2025).** A plain difference-in-differences said **-4.1%** but **failed its placebo tests**: the downtown-vs-uptown gap is seasonal (about +11% every summer). Redesigned as a year-over-year DiD validated on a placebo year (2024 vs 2023), it shows a **pre-existing -2.4% trend** and a policy effect of **-1.8% (95% CI -3.7% to +0.2%)**: no clear effect on yellow-taxi pickups inside the zone. Naive alternatives gave +3.1% (before/after) and +15.3% (year over year). Main threat: spillover, since trips into the zone from the comparison area also pay.
+
+**What the three cases share:** every first answer was checked, and in two of three the checks changed the conclusion.
 
 ## Design choices
 

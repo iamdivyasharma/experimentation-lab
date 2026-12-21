@@ -19,10 +19,14 @@ Observed treated share 0.8500 vs designed 0.85: chi-square p = 0.999. (Testing a
 | 10% | 3,372,634 |
 | 20% | 893,207 |
 
-## 4. Variance reduction (CUPAC, 2,000,000-user sample)
-visit: standard error 0.0385 pp → 0.0322 pp (33% of variance removed, equivalent to 1.5x the users). Effect unchanged: +1.103 vs +0.678 pp.
+## 4. Covariate balance (2,000,000-user sample)
+A classifier predicting treatment from the 12 user features reaches AUC 0.510 out of fold (0.5 = arms indistinguishable). Largest standardised mean differences: f3 0.050, f6 0.042, f5 0.030.
+Small by the usual 0.1 rule, but **far beyond chance at this size** (chance alone gives about 0.002; largest z = 26, AUC z = 17). The arms are not exchangeable on these features. Harmless for the headline only if the features are unrelated to the outcome, which section 5 tests.
 
-## 5. Who to target (T-learner uplift on visits, 30% hold-out)
+## 5. Variance reduction (CUPAC, 2,000,000-user sample)
+visit: standard error 0.0385 pp → 0.0322 pp (33% of variance removed, equivalent to 1.5x the users). Estimate +1.103 pp unadjusted vs +0.678 pp adjusted: **the adjustment moved the estimate by more than 2 standard errors.** The covariate (a model's prediction of visits from the features) averages 4.35% in control vs 4.77% in treatment: the imbalance in section 4 lines up with the features that predict visits. Which estimate is right depends on something the data cannot show. If the features were recorded before assignment, the adjusted estimate corrects a randomisation imbalance and is the better one. If any were recorded after assignment (affected by treatment), adjusting removes part of the real effect and the unadjusted estimate is right. **Action:** confirm with the data owners when the features were captured; until then, report the range +0.68 to +1.10 pp rather than one number.
+
+## 6. Who to target (T-learner uplift on visits, 30% hold-out)
 Qini coefficient 0.305. Targeting the top 30% by predicted uplift captures 81% of the incremental visits.
 
 | Decile (1 = highest predicted) | Predicted uplift | Observed uplift |

@@ -132,3 +132,42 @@ def peeking_false_positive_rate(base_rate: float, n_per_day: int, days: int, sim
     sig = 2 * stats.norm.sf(np.abs(z)) < alpha
     return {"alpha": alpha, "days": days, "fpr_peeking_daily": float(sig.any(axis=1).mean()),
             "fpr_fixed_horizon": float(sig[:, -1].mean())}
+
+
+def balance_check(x, treatment, folds: int = 2, seed: int = 0) -> dict:
+    """Are pre-treatment covariates distributed the same in both arms, as randomisation promises?
+
+    - standardised mean difference (SMD) per feature: |mean_t - mean_c| / pooled sd; > 0.1 is the
+      usual imbalance flag.
+    - AUC of a classifier predicting treatment from the features, out of fold: 0.5 = arms
+      indistinguishable. Well above 0.5 means the features carry information about assignment
+      (broken randomisation, or features recorded after treatment), and covariate adjustment such as
+      CUPED is then not valid.
+    """
+    import pandas as pd
+    from sklearn.ensemble import HistGradientBoostingClassifier
+    from sklearn.metrics import roc_auc_score
+    from sklearn.model_selection import StratifiedKFold
+
+    x = pd.DataFrame(x)
+    t = np.asarray(treatment).astype(int)
+    smd, z = {}, {}
+    for c in x.columns:
+        a, b = x[c].to_numpy()[t == 1], x[c].to_numpy()[t == 0]
+        sd = np.sqrt((a.var(ddof=1) + b.var(ddof=1)) / 2)
+        smd[c] = float(abs(a.mean() - b.mean()) / sd) if sd > 0 else 0.0
+        se = np.sqrt(a.var(ddof=1) / len(a) + b.var(ddof=1) / len(b))
+        z[c] = float(abs(a.mean() - b.mean()) / se) if se > 0 else 0.0
+    score = np.zeros(len(t), float)
+    for tr, te in StratifiedKFold(folds, shuffle=True, random_state=seed).split(x, t):
+        m = HistGradientBoostingClassifier(max_iter=100, random_state=seed).fit(x.iloc[tr], t[tr])
+        score[te] = m.predict_proba(x.iloc[te])[:, 1]
+    n1, n0 = int(t.sum()), int((1 - t).sum())
+    auc = float(roc_auc_score(t, score))
+    auc_se_null = np.sqrt((n0 + n1 + 1) / (12 * n0 * n1))  # Mann-Whitney SE when the arms are identical
+    chance_smd = float(np.sqrt(1 / n1 + 1 / n0))  # typical |SMD| from chance alone at this size
+    return {"max_smd": max(smd.values()), "smd": smd, "z": z, "max_z": max(z.values()), "treatment_auc": auc,
+            "auc_z": float((auc - 0.5) / auc_se_null), "chance_smd": chance_smd,
+            # practical: SMD > 0.1 or AUC > 0.55; statistical: more than chance allows (Bonferroni-ish z > 4)
+            "practically_imbalanced": max(smd.values()) > 0.1 or auc > 0.55,
+            "statistically_imbalanced": max(z.values()) > 4 or (auc - 0.5) / auc_se_null > 4}

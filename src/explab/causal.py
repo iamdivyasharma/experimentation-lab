@@ -27,7 +27,7 @@ def did(gap: pd.Series, policy_date: str | pd.Timestamp, maxlags: int = 7) -> di
     import statsmodels.api as sm
 
     post = (gap.index >= pd.Timestamp(policy_date)).astype(float)
-    dow = pd.get_dummies(gap.index.dayofweek, prefix="dow", drop_first=True, dtype=float)
+    dow = pd.get_dummies(gap.index.day_of_week, prefix="dow", drop_first=True, dtype=float)
     x = sm.add_constant(pd.DataFrame({"post": post}, index=gap.index).join(dow.set_index(gap.index)))
     fit = sm.OLS(gap.to_numpy(), x).fit(cov_type="HAC", cov_kwds={"maxlags": maxlags})
     b, se = float(fit.params["post"]), float(fit.bse["post"])

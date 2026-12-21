@@ -40,7 +40,7 @@ def metrics(y: np.ndarray, yhat: np.ndarray, scale: float | None = None) -> dict
 def calendar(idx: pd.DatetimeIndex, holidays: set[pd.Timestamp] | None = None) -> pd.DataFrame:
     hol = holidays or set()
     return pd.DataFrame({
-        "dow": idx.dayofweek, "month": idx.month, "doy": idx.dayofyear,
+        "dow": idx.day_of_week, "month": idx.month, "doy": idx.day_of_year,
         "holiday": [d.normalize() in hol for d in idx],
     }, index=idx)
 

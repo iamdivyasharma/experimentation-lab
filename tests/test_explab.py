@@ -63,7 +63,7 @@ def test_uplift_model_finds_the_responders():
 def _series(days=800, seed=0):
     rng = np.random.default_rng(seed)
     idx = pd.date_range("2023-01-01", periods=days, freq="D")
-    weekly = np.array([0.9, 0.95, 1.0, 1.05, 1.15, 1.2, 0.75])[idx.dayofweek]
+    weekly = np.array([0.9, 0.95, 1.0, 1.05, 1.15, 1.2, 0.75])[idx.day_of_week]
     level = 100_000 * (1 + 0.0002 * np.arange(days))
     return pd.Series(level * weekly * rng.lognormal(0, 0.03, days), index=idx)
 
@@ -83,7 +83,7 @@ def test_backtest_is_honest_and_unbiased():
 def test_did_recovers_a_known_effect_and_placebos_are_null():
     rng = np.random.default_rng(2)
     idx = pd.date_range("2024-01-01", "2025-06-30", freq="D")
-    common = 50_000 * np.array([0.9, 1, 1, 1.05, 1.2, 1.1, 0.8])[idx.dayofweek] * rng.lognormal(0, 0.05, len(idx))
+    common = 50_000 * np.array([0.9, 1, 1, 1.05, 1.2, 1.1, 0.8])[idx.day_of_week] * rng.lognormal(0, 0.05, len(idx))
     post = idx >= "2025-01-05"
     treated = pd.Series(0.6 * common * np.where(post, 0.9, 1.0) * rng.lognormal(0, 0.02, len(idx)), index=idx)
     control = pd.Series(common * rng.lognormal(0, 0.02, len(idx)), index=idx)
@@ -103,7 +103,7 @@ def test_metrics():
 def test_seasonal_did_removes_a_seasonal_gap():
     rng = np.random.default_rng(3)
     idx = pd.date_range("2023-01-01", "2025-12-31", freq="D")
-    season = 0.10 * np.sin(2 * np.pi * idx.dayofyear / 365)  # treated share swings with the season
+    season = 0.10 * np.sin(2 * np.pi * idx.day_of_year / 365)  # treated share swings with the season
     post = idx >= "2025-01-05"
     gap = pd.Series(season + np.where(post, np.log(0.92), 0.0) + rng.normal(0, 0.02, len(idx)), index=idx)
     sea = causal.seasonal_did(gap, "2025-01-05")
@@ -119,3 +119,25 @@ def test_clean_daily_drops_incomplete_months():
     clean, _ = forecast.clean_daily(y)
     assert clean.min() > 1_000
     assert clean.index.min() == y.index[230] and clean.index.max() == y.index[-21]
+
+
+def test_balance_check_detects_features_that_predict_treatment():
+    rng = np.random.default_rng(4)
+    n = 20_000
+    t = rng.random(n) < 0.85
+    ok = pd.DataFrame({"a": rng.normal(size=n), "b": rng.normal(size=n)})
+    bad = ok.assign(b=ok["b"] + 0.5 * t)  # a feature recorded after treatment
+    assert abtest.balance_check(ok, t)["treatment_auc"] < 0.53
+    r = abtest.balance_check(bad, t)
+    assert r["treatment_auc"] > 0.55 and r["smd"]["b"] > 0.3  # 0.55 = the flag used in the readout
+
+
+def test_small_but_real_imbalance_is_flagged_statistically_not_practically():
+    rng = np.random.default_rng(5)
+    n = 400_000
+    t = rng.random(n) < 0.85
+    x = pd.DataFrame({"a": rng.normal(size=n) + 0.04 * t, "b": rng.normal(size=n)})  # SMD 0.04: under 0.1, far above chance
+    r = abtest.balance_check(x, t)
+    assert not r["practically_imbalanced"] and r["statistically_imbalanced"]
+    clean = abtest.balance_check(pd.DataFrame({"a": rng.normal(size=n)}), t)
+    assert not clean["statistically_imbalanced"]

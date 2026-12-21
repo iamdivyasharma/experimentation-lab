@@ -40,6 +40,7 @@ def cupac(df: pd.DataFrame, metric: str, folds: int = 2, seed: int = 0) -> tuple
     raw = abtest.mean_diff(y[~t], y[t])
     y_adj, var_red = abtest.cuped(y, x)
     adj = abtest.mean_diff(y_adj[~t], y_adj[t])
+    adj["covariate_mean_control"], adj["covariate_mean_treated"] = float(x[~t].mean()), float(x[t].mean())
     return raw, adj, var_red
 
 
@@ -60,6 +61,7 @@ def main() -> None:
     mde = {f"{int(x * 100)}%": abtest.min_sample_size(base_conv, x, share_t=DESIGN_SHARE_T) for x in (0.02, 0.05, 0.10, 0.20)}
 
     df = criteo_sample(a.data, a.sample)
+    bal = abtest.balance_check(df[FEATURES], df["treatment"].to_numpy())
     cu = {m: cupac(df, m) for m in ("visit",)}
 
     tr = df.sample(frac=0.7, random_state=0)
@@ -74,7 +76,7 @@ def main() -> None:
 
     out = {"counts": counts.to_dict("records"), "srm": srm, "srm_if_assumed_50_50": srm_wrong,
            "readout": {m: r.__dict__ for m, r in res.items()}, "sample_size_for_mde": mde,
-           "cupac": {m: {"raw": r, "adjusted": adj, "variance_reduction": vr} for m, (r, adj, vr) in cu.items()},
+           "balance": bal, "cupac": {m: {"raw": r, "adjusted": adj, "variance_reduction": vr} for m, (r, adj, vr) in cu.items()},
            "uplift": {"qini": qini, "share_of_incremental_visits_from_top_30pct": float(top30 / total_inc),
                       "deciles": deciles.to_dict("records")}}
     (a.out / "abtest.json").write_text(json.dumps(out, indent=2, default=float), encoding="utf-8")
@@ -94,11 +96,33 @@ def main() -> None:
     L += ["", "## 3. How big a test would a smaller effect need? (conversion, 85/15 split, 80% power)",
           "| Relative lift to detect | Users needed |", "| --- | --- |"]
     L += [f"| {k} | {v['total']:,} |" for k, v in mde.items()]
-    L += ["", f"## 4. Variance reduction (CUPAC, {len(df):,}-user sample)"]
+    worst = sorted(bal["smd"].items(), key=lambda kv: -kv[1])[:3]
+    if bal["practically_imbalanced"]:
+        verdict = "**The arms differ materially on pre-treatment features**: treat every estimate below with caution."
+    elif bal["statistically_imbalanced"]:
+        verdict = (f"Small by the usual 0.1 rule, but **far beyond chance at this size** (chance alone gives about {bal['chance_smd']:.3f}; "
+                   f"largest z = {bal['max_z']:.0f}, AUC z = {bal['auc_z']:.0f}). The arms are not exchangeable on these features. "
+                   "Harmless for the headline only if the features are unrelated to the outcome, which section 5 tests.")
+    else:
+        verdict = "Balance holds, within what chance allows."
+    L += ["", f"## 4. Covariate balance ({len(df):,}-user sample)",
+          f"A classifier predicting treatment from the 12 user features reaches AUC {bal['treatment_auc']:.3f} out of fold (0.5 = arms "
+          f"indistinguishable). Largest standardised mean differences: {', '.join(f'{k} {v:.3f}' for k, v in worst)}.", verdict, "",
+          f"## 5. Variance reduction (CUPAC, {len(df):,}-user sample)"]
     for m, (r, adj, vr) in cu.items():
+        moved = abs(adj["diff"] - r["diff"]) > 2 * r["se"]
         L.append(f"{m}: standard error {r['se'] * 100:.4f} pp → {adj['se'] * 100:.4f} pp ({vr * 100:.0f}% of variance removed, "
-                 f"equivalent to {1 / (1 - vr):.1f}x the users). Effect unchanged: {r['diff'] * 100:+.3f} vs {adj['diff'] * 100:+.3f} pp.")
-    L += ["", "## 5. Who to target (T-learner uplift on visits, 30% hold-out)",
+                 f"equivalent to {1 / (1 - vr):.1f}x the users). Estimate {r['diff'] * 100:+.3f} pp unadjusted vs {adj['diff'] * 100:+.3f} pp adjusted"
+                 + (f": **the adjustment moved the estimate by more than 2 standard errors.** The covariate (a model's prediction of "
+                    f"visits from the features) averages {adj['covariate_mean_control'] * 100:.2f}% in control vs {adj['covariate_mean_treated'] * 100:.2f}% "
+                    "in treatment: the imbalance in section 4 lines up with the features that predict visits. Which estimate is right depends on "
+                    "something the data cannot show. If the features were recorded before assignment, the adjusted estimate corrects a "
+                    "randomisation imbalance and is the better one. If any were recorded after assignment (affected by treatment), "
+                    "adjusting removes part of the real effect and the unadjusted estimate is right. **Action:** confirm with the data "
+                    "owners when the features were captured; until then, report the range "
+                    f"{min(adj['diff'], r['diff']) * 100:+.2f} to {max(adj['diff'], r['diff']) * 100:+.2f} pp rather than one number." if moved else
+                    (": unchanged, as it should be: same answer, " + ("tighter interval." if vr > 0.02 else "but the features barely predict the metric, so little is gained."))))
+    L += ["", "## 6. Who to target (T-learner uplift on visits, 30% hold-out)",
           f"Qini coefficient {qini:.3f}. Targeting the top 30% by predicted uplift captures {top30 / total_inc * 100:.0f}% of the incremental visits.", "",
           "| Decile (1 = highest predicted) | Predicted uplift | Observed uplift |", "| --- | --- | --- |"]
     L += [f"| {int(r['decile'])} | {r['predicted_uplift'] * 100:.2f} pp | {r['observed_uplift'] * 100:.2f} pp |" for r in deciles.to_dict("records")]
